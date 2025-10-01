@@ -1,0 +1,190 @@
+/* main.css - Complete application styles */
+
+/* ========== CSS Variables ========== */
+:root[data-theme="light"] {
+    --color-primary: #5a67d8;
+    --color-primary-dark: #4c51bf;
+    --color-secondary: #e2e8f0;
+    --color-secondary-dark: #cbd5e0;
+    
+    --color-success: #38a169;
+    --color-warning: #ed8936;
+    --color-danger: #e53e3e;
+    --color-info: #3182ce;
+    
+    --color-text: #2d3748;
+    --color-text-light: #718096;
+    --color-text-lighter: #a0aec0;
+    
+    --color-background: #ffffff;
+    --color-background-secondary: #f7fafc;
+    --color-background-tertiary: #edf2f7;
+    
+    --color-border: #e2e8f0;
+    --color-border-dark: #cbd5e0;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme="dark"] {
+    --color-primary: #667eea;
+    --color-primary-dark: #5a67d8;
+    --color-secondary: #2d3748;
+    --color-secondary-dark: #1a202c;
+    
+    --color-success: #48bb78;
+    --color-warning: #f6ad55;
+    --color-danger: #fc8181;
+    --color-info: #4299e1;
+    
+    --color-text: #e2e8f0;
+    --color-text-light: #a0aec0;
+    --color-text-lighter: #718096;
+    
+    --color-background: #1a202c;
+    --color-background-secondary: #2d3748;
+    --color-background-tertiary: #4a5568;
+    
+    --color-border: #4a5568;
+    --color-border-dark: #2d3748;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== Reset & Base Styles ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ========== Layout ========== */
+.app {
+    display: flex;
+    max-width: 1600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--color-background);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ========== Sidebar ========== */
+.sidebar {
+    width: 300px;
+    background: var(--color-background-secondary);
+    border-right: 1px solid var(--color-border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.sidebar-header h1 {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.project-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.project-item {
+    padding: 12px 16px;
+    background: var(--color-background);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.project-item:hover {
+    background: var(--color-background-tertiary);
+    transform: translateX(2px);
+}
+
+.project-item.active {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary-dark);
+}
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-name {
+    font-weight: 500;
+    flex: 1;
+}
+
+.project-count {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.active .project-count {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.delete-project-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--color-danger);
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.delete-project-btn:hover {
+    background: var(--color-danger-dark);
+}
+
+/* ========== Content ========== */
+.content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
